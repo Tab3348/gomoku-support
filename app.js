@@ -11,10 +11,8 @@ function route(p) { return p+'.html?lang='+encodeURIComponent(language); }
 function paragraphs(parent,text) { text.split('\n\n').forEach(p=>parent.append(node('p',p))); }
 function contact(u) {
  const section=node('section',undefined,'contact');section.append(node('h2',u.contact));
- const links=node('div',undefined,'contact-links');links.append(link('song775827@163.com','mailto:song775827@163.com'),node('span','WeChat ID: Siri3348'));
- const btn=node('button',u.copy);btn.type='button';const status=node('p','', 'status');status.setAttribute('role','status');
- btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Siri3348');status.textContent=u.copied;}catch{status.textContent=u.failed;}});
- links.append(btn);section.append(links,status,node('p',u.note,'muted'));return section;
+ const links=node('div',undefined,'contact-links');links.append(link('song775827@163.com','mailto:song775827@163.com'));
+ section.append(links,node('p',u.note,'muted'));return section;
 }
 function board() {
  const art=node('div',undefined,'board-art');art.setAttribute('aria-hidden','true');art.append(node('div',undefined,'grid'));
